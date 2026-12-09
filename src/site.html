@@ -43,9 +43,9 @@
 }
 /* The Cadency site is always navy, whatever the visitor's light/dark setting. */
 body.site-cadency {
-  /* navy ground, with brighter borders, secondary text and brass so the page doesn't read too dark */
-  --paper: #13284a; --paper-2: #1c3660; --ink: #f5f1e8; --ink-soft: #dedbd2;
-  --muted: #b3bccb; --brass: #dcbb7e; --gold: #d8b673; --rule: #57719c; --crest: #ece8dd; --danger: #e09a8f; --ok: #8fcaa6; --ok-bg: #173527; --warn: #e2bf7a; --warn-bg: #3a2f17; --bad: #ec9e94; --bad-bg: #3d1f1f; color-scheme: dark;
+  /* White page, navy logo and text, gold accents; warm ivory panels */
+  --paper: #ffffff; --paper-2: #faf6ee; --ink: #0f213a; --ink-soft: #3c4a5e;
+  --muted: #6b7584; --brass: #a8854a; --gold: #b8955a; --rule: #ddd5c4; --crest: #0f213a; --danger: #8a2a2a; --ok: #2f6b4a; --ok-bg: #e3eee6; --warn: #8a6216; --warn-bg: #f4ead3; --bad: #9a2f2f; --bad-bg: #f5e1de; color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -499,14 +499,24 @@ form .button { width: 100%; }
   .co-updates li { grid-template-columns: 1fr; gap: .2rem; }
 }
 
-/* Cadency site: panels sit on a lighter navy so they lift off the page */
-.site-cadency .entrance { background: var(--paper-2); border-color: var(--brass); outline-color: rgba(220, 187, 126, .55); }
-.site-cadency .entrance:hover { background: #223f6d; border-color: var(--brass); outline-color: var(--brass); }
+/* Cadency site: white page, one navy band, gold-framed ivory panels, navy portfolio summary */
+.site-cadency .masthead { background: var(--paper); border-bottom: 2px solid var(--brass); }
+.site-cadency main { padding-block-start: 0; }
+.site-cadency #view-company, .site-cadency #view-about { padding-top: 3.5rem; }
+.site-cadency .landing-head {
+  margin-inline: calc(50% - 50vw); margin-bottom: 3.5rem; padding: 3rem max(16px, env(safe-area-inset-left, 0px)) 3.25rem;
+  background-color: #14294a; background-image: repeating-linear-gradient(90deg, rgba(243, 238, 226, .02) 0 1px, transparent 1px 22px);
+  border-bottom: 2px solid var(--brass);
+}
+.site-cadency .landing-head .eyebrow { color: #dcbb7e; }
+.site-cadency .landing-head .motto { color: #f3eee2; font-size: clamp(1.3rem, 2.8vw, 1.7rem); max-width: 40rem; }
+.site-cadency .entrance { background: var(--paper-2); border-color: var(--brass); outline-color: rgba(168, 133, 74, .5); }
+.site-cadency .entrance:hover { background: #f5eedf; border-color: var(--brass); outline-color: var(--brass); }
 .site-cadency .pblock { background: var(--paper-2); border-color: var(--brass); }
-.site-cadency .pb-portfolio { background: #20406f; border-color: var(--brass); }
+.site-cadency .pb-portfolio { background: #14294a; border-color: var(--brass); }
 .site-cadency form { background: var(--paper-2); border: 1px solid var(--brass); border-top-width: 3px; }
-.site-cadency .heraldry { background: var(--paper-2); }
-.site-cadency footer { border-top-color: var(--rule); }
+.site-cadency .heraldry { background: var(--paper-2); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
+.site-cadency footer { border-top: 2px solid var(--brass); }
 
 /* About */
 .heraldry { max-width: var(--measure); margin: 0 auto; padding: 1.75rem 2rem; background: var(--paper-2); border-top: 1px solid var(--brass); }
