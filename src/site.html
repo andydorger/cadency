@@ -44,7 +44,7 @@
 /* The Cadency site is always navy, whatever the visitor's light/dark setting. */
 body.site-cadency {
   /* White page, navy logo and text, gold accents; warm ivory panels */
-  --paper: #ffffff; --paper-2: #faf6ee; --ink: #0f213a; --ink-soft: #3c4a5e;
+  --paper: #ffffff; --paper-2: #fdfaf4; --ink: #0f213a; --ink-soft: #3c4a5e;
   --muted: #6b7584; --brass: #a8854a; --gold: #b8955a; --rule: #ddd5c4; --crest: #0f213a; --danger: #8a2a2a; --ok: #2f6b4a; --ok-bg: #e3eee6; --warn: #8a6216; --warn-bg: #f4ead3; --bad: #9a2f2f; --bad-bg: #f5e1de; color-scheme: light;
 }
 
@@ -513,7 +513,21 @@ form .button { width: 100%; }
 .site-cadency .entrance { background: var(--paper-2); border-color: var(--brass); outline-color: rgba(168, 133, 74, .5); }
 .site-cadency .entrance:hover { background: #f5eedf; border-color: var(--brass); outline-color: var(--brass); }
 .site-cadency .pblock { background: var(--paper-2); border-color: var(--brass); }
-.site-cadency .pb-portfolio { background: #14294a; border-color: var(--brass); }
+/* One navy moment only (the landing band): the portfolio summary and company banners stay light */
+.site-cadency .pb-portfolio { background: var(--paper-2); border-color: var(--brass); --band-ink: var(--ink); --band-muted: var(--muted); }
+.site-cadency .pb-portfolio .pb-metrics { border-top-color: var(--brass); border-bottom-color: var(--rule); }
+.site-cadency .pb-portfolio .pb-metrics div { border-bottom-color: var(--rule); }
+.site-cadency .pb-portfolio .pb-metrics .key dt, .site-cadency .pb-portfolio .eb h4 { color: var(--brass); }
+.site-cadency .pb-portfolio .neg { color: var(--bad); }
+.site-cadency .pie .pie-pct, .site-cadency .pie text { fill: var(--ink); }
+.site-cadency .pie .pie-sub { fill: var(--muted); }
+.site-cadency .co-legend li { color: var(--ink); }
+.site-cadency .co-legend span { color: var(--muted); }
+.site-cadency .co-legend button { border-bottom-color: var(--rule); }
+.site-cadency .co-legend button:hover { border-bottom-color: var(--brass); }
+.site-cadency .co-band { background: none; border-bottom: 1px solid var(--rule); padding-bottom: 1.2rem; }
+.site-cadency .co-mark { color: var(--ink); border-color: var(--brass); outline-color: rgba(168, 133, 74, .4); }
+.site-cadency .co-tags span { color: var(--ink-soft); border-color: var(--rule); }
 .site-cadency form { background: var(--paper-2); border: 1px solid var(--brass); border-top-width: 3px; }
 .site-cadency .heraldry { background: var(--paper-2); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
 .site-cadency footer { border-top: 2px solid var(--brass); }
