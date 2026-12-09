@@ -68,12 +68,14 @@ body {
 }
 
 /* Logos, drawn as masks so they take the theme's ink */
-/* The Cadency seal is a full-color image (navy seal, wooden boat), shown as drawn in both themes. */
+/* The Cadency mark (double ring and three-point label), drawn as a mask so it takes the theme's ink. */
 .crest {
   display: block;
-  aspect-ratio: 636 / 640;
+  aspect-ratio: 584 / 600;
   max-width: 100%;
-  background: url("{{CADENCY_CREST}}") center / contain no-repeat;
+  background: var(--crest);
+  -webkit-mask: url("{{CADENCY_CREST}}") center / contain no-repeat;
+          mask: url("{{CADENCY_CREST}}") center / contain no-repeat;
 }
 .mp-mark { display: block; position: relative; aspect-ratio: 360 / 207; max-width: 100%; }
 .mp-mark::before, .mp-mark::after { content: ""; position: absolute; inset: 0; }
