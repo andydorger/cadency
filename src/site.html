@@ -142,6 +142,7 @@ p { margin: 0; }
 .prose { max-width: var(--measure); margin-inline: auto; display: grid; gap: 1.25rem; color: var(--ink-soft); }
 .prose .lede { font-size: 1.35rem; line-height: 1.55; color: var(--ink); }
 .page-head { text-align: center; display: grid; justify-items: center; gap: .25rem; margin-bottom: 3rem; }
+#view-operating .page-head, #view-real-estate .page-head, #view-contact .page-head, #view-executive .page-head { padding-top: 3.5rem; }
 .ornament { display: flex; align-items: center; justify-content: center; gap: .9rem; color: var(--brass); margin-block: 2.75rem; }
 .ornament::before, .ornament::after { content: ""; height: 1px; width: 4.5rem; background: var(--rule); }
 .ornament span { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid currentColor; }
@@ -532,6 +533,71 @@ form .button { width: 100%; }
 .site-cadency .heraldry { background: var(--paper-2); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
 .site-cadency footer { border-top: 2px solid var(--brass); }
 
+/* ---------- Cadency public site: navigation dropdown and pages ---------- */
+.has-menu { position: relative; }
+.menu-btn { font-family: var(--display); font-size: .9rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft);
+  background: none; border: 0; border-bottom: 1px solid transparent; padding: .35rem 0; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; }
+.menu-btn::after { content: ""; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.menu-btn:hover, .has-menu.open .menu-btn { color: var(--ink); }
+.menu-btn.on { color: var(--ink); border-bottom-color: var(--brass); }
+.menu-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.submenu { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); z-index: 30; min-width: 15rem; margin: 0; padding: .5rem 0; list-style: none;
+  background: var(--paper); border: 1px solid var(--brass); box-shadow: 0 14px 30px -18px rgba(14, 31, 58, .45); }
+.has-menu:hover .submenu, .has-menu.open .submenu, .has-menu:focus-within .submenu { display: block; }
+.has-menu.just-chose .submenu { display: none; }
+.has-menu:hover .submenu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.submenu a { display: block; padding: .6rem 1.1rem; border-bottom: 0; white-space: nowrap; }
+.submenu a:hover, .submenu a[aria-current="page"] { background: var(--paper-2); color: var(--ink); }
+.submenu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--brass); }
+
+.hero-title { font-family: var(--display); font-style: italic; font-weight: 400; color: #f3eee2; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.25; max-width: 44rem; }
+.home-intro { max-width: var(--measure); margin: 0 auto 3rem; text-align: center; }
+.home-intro .lede { font-size: 1.3rem; line-height: 1.6; color: var(--ink-soft); }
+.areas { max-width: 52rem; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.area { display: grid; gap: .7rem; justify-items: start; padding: 2rem 1.9rem; background: var(--paper-2); border: 1px solid var(--brass); color: inherit; text-decoration: none; transition: background .25s, transform .25s; }
+.area:hover { background: #f5eedf; transform: translateY(-3px); }
+.area .eyebrow { margin: 0; }
+.area-name { font-family: var(--display); font-size: 1.9rem; line-height: 1.1; color: var(--ink); }
+.area-text { color: var(--ink-soft); }
+.area .go { margin-top: .5rem; font-family: var(--display); font-size: .82rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--brass); padding-bottom: .15rem; }
+
+.page-sub { color: var(--ink-soft); font-size: 1.15rem; max-width: 38rem; margin-top: .6rem; }
+.holdings { max-width: 60rem; margin: 0 auto; display: grid; gap: 2rem; }
+.holding { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); background: var(--paper-2); border: 1px solid var(--brass); }
+.holding-logo { display: grid; place-items: center; padding: 2rem; background: var(--paper); border-right: 1px solid var(--rule); min-height: 12rem; }
+.wordmark-co { font-family: var(--display); font-weight: 600; font-size: 2.2rem; letter-spacing: .04em; color: var(--ink); }
+.holding-photo { display: block; width: 100%; height: 100%; min-height: 14rem; object-fit: cover; border-right: 1px solid var(--rule); }
+.holding-body { display: grid; gap: .8rem; align-content: start; padding: 1.75rem 1.9rem; }
+.holding-body h2 { font-size: 1.8rem; }
+.holding-desc { color: var(--ink-soft); }
+.holding-facts { margin: .4rem 0 .2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1.25rem; border-top: 1px solid var(--rule); padding-top: .9rem; }
+.holding-facts dt { font-family: var(--display); font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--brass); }
+.holding-facts dd { margin: .2rem 0 0; color: var(--ink); }
+.holding .link { justify-self: start; }
+
+.contact-form { max-width: 40rem; margin: 0 auto; }
+.contact-form .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.contact-form select, .contact-form textarea { font: inherit; font-size: 1.1rem; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: .45rem 0; width: 100%; }
+.contact-form textarea { border: 1px solid var(--rule); padding: .6rem .7rem; resize: vertical; }
+.contact-form select:focus, .contact-form textarea:focus { border-color: var(--ink); outline: none; }
+.contact-form .opt { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); }
+.contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-error.ok { color: var(--ok); font-style: normal; }
+
+@media (max-width: 720px) {
+  .masthead nav ul { gap: .25rem 1.2rem; }
+  .menu-btn { font-size: .8rem; letter-spacing: .18em; }
+  .submenu { left: 0; transform: none; min-width: 13rem; }
+  .areas { grid-template-columns: 1fr; gap: 1.25rem; }
+  .holding { grid-template-columns: 1fr; }
+  .holding-logo, .holding-photo { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .holding-logo { min-height: 8rem; }
+  .holding-photo { height: 14rem; }
+  .holding-facts { grid-template-columns: 1fr 1fr; }
+  .contact-form .row { grid-template-columns: 1fr; }
+  .holding-body { padding: 1.4rem 1.25rem; }
+}
+
 /* About */
 .heraldry { max-width: var(--measure); margin: 0 auto; padding: 1.75rem 2rem; background: var(--paper-2); border-top: 1px solid var(--brass); }
 .heraldry p { color: var(--ink-soft); font-size: 1.05rem; }
@@ -753,8 +819,16 @@ body.portal-on .portal-dup { display: none !important; }
     </a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#" data-view="home">Executive Access</a></li>
         <li><a href="#about" data-view="about">About Us</a></li>
+        <li class="has-menu">
+          <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-portfolio">Portfolio</button>
+          <ul class="submenu" id="menu-portfolio">
+            <li><a href="#operating" data-view="operating">Operating Businesses</a></li>
+            <li><a href="#real-estate" data-view="real-estate">Real Estate</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact" data-view="contact">Contact Us</a></li>
+        <li><a href="#executive" data-view="executive">Executive Access</a></li>
       </ul>
     </nav>
 <!--@end--><!--@mp-->
@@ -772,14 +846,132 @@ body.portal-on .portal-dup { display: none !important; }
 
   <!-- LANDING -->
 <!--@cadency-->
+  <!-- HOME -->
   <section class="view" id="view-home" aria-labelledby="home-title">
     <div class="landing-head">
-      <p class="eyebrow" id="home-title">Executive Access</p>
-      <p class="motto">A private holding company. Value creation for enduring businesses.</p>
+      <p class="eyebrow">Cadency</p>
+      <h1 class="hero-title" id="home-title">A private holding company.<br>Value creation for enduring businesses.</h1>
+    </div>
+    <div class="home-intro">
+      <p class="lede">Cadency acquires and operates established businesses with its own capital, and holds them for the long term. Through MP Holdings, our sister company, we also own residential real estate in Cincinnati.</p>
+    </div>
+    <div class="areas">
+      <a class="area" href="#operating">
+        <span class="eyebrow">Portfolio</span>
+        <span class="area-name">Operating Businesses</span>
+        <span class="area-text">Established companies we own and help run.</span>
+        <span class="go">View companies</span>
+      </a>
+      <a class="area" href="#real-estate">
+        <span class="eyebrow">Portfolio</span>
+        <span class="area-name">Real Estate</span>
+        <span class="area-text">Residential properties held through MP Holdings.</span>
+        <span class="go">View properties</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO: OPERATING BUSINESSES -->
+  <section class="view" id="view-operating" aria-labelledby="operating-title" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Portfolio</p>
+      <h1 id="operating-title">Operating Businesses</h1>
+      <p class="page-sub">Established companies Cadency owns and helps run.</p>
+    </div>
+    <div class="holdings">
+      <article class="holding">
+        <div class="holding-logo"><span class="wordmark-co">BestNest</span></div>
+        <div class="holding-body">
+          <h2>BestNest</h2>
+          <p class="holding-desc">[One or two sentences on what BestNest does]</p>
+          <dl class="holding-facts">
+            <div><dt>Sector</dt><dd>[Sector]</dd></div>
+            <div><dt>Investment</dt><dd>[Month and year]</dd></div>
+            <div><dt>Headquarters</dt><dd>[City, State]</dd></div>
+          </dl>
+          <a class="link" href="https://www.bestnest.com" target="_blank" rel="noopener">bestnest.com</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO: REAL ESTATE -->
+  <section class="view" id="view-real-estate" aria-labelledby="re-title" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Portfolio</p>
+      <h1 id="re-title">Real Estate</h1>
+      <p class="page-sub">Residential properties in Cincinnati, held through MP Holdings, Cadency's sister company.</p>
+    </div>
+    <div class="holdings properties-public">
+      <article class="holding property-card">
+        <img class="holding-photo" src="photos/springer-01.jpg" alt="Exterior of 2981 Springer Avenue" style="object-position:center 55%" loading="lazy" decoding="async">
+        <div class="holding-body">
+          <h2>2981 Springer Avenue</h2>
+          <p class="holding-desc">Cincinnati, Ohio</p>
+          <dl class="holding-facts">
+            <div><dt>Property</dt><dd>Two-family residence</dd></div>
+            <div><dt>Acquired</dt><dd>July 2024</dd></div>
+            <div><dt>Held by</dt><dd>MP Holdings</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="holding property-card">
+        <img class="holding-photo" src="photos/observatory-01.jpg" alt="Exterior of 2907 Observatory Avenue" style="object-position:center 40%" loading="lazy" decoding="async">
+        <div class="holding-body">
+          <h2>2907 Observatory Avenue</h2>
+          <p class="holding-desc">Cincinnati, Ohio</p>
+          <dl class="holding-facts">
+            <div><dt>Property</dt><dd>Two-family residence</dd></div>
+            <div><dt>Acquired</dt><dd>December 2025</dd></div>
+            <div><dt>Held by</dt><dd>MP Holdings</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" id="view-contact" aria-labelledby="contact-title" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Contact Us</p>
+      <h1 id="contact-title">Get in touch</h1>
+      <p class="page-sub">For business owners considering a sale, prospective partners and other inquiries. We reply personally.</p>
+    </div>
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="row">
+        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="c-company">Company <span class="opt">(optional)</span></label><input id="c-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="c-phone">Phone <span class="opt">(optional)</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field">
+        <label for="c-topic">Regarding</label>
+        <select id="c-topic" name="topic">
+          <option>Selling a business</option>
+          <option>Partnership or co-investment</option>
+          <option>Real estate</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="6" required></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <p class="form-error" id="contact-status" role="status" aria-live="polite"></p>
+      <button class="button" type="submit" id="contact-submit">Send Inquiry</button>
+    </form>
+  </section>
+
+  <!-- EXECUTIVE ACCESS -->
+  <section class="view" id="view-executive" aria-labelledby="exec-title" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Executive Access</p>
+      <h1 id="exec-title">Sign in</h1>
+      <p class="page-sub">For Cadency executives and MP Holdings owners.</p>
     </div>
     <div class="entrances">
       <a class="entrance" href="#cadency">
-        <span class="crest" role="img" aria-label="Cadency crest"></span>
+        <span class="crest" role="img" aria-label="Cadency mark"></span>
         <span class="name">CADENCY</span>
         <span class="tagline">Operating businesses</span>
         <span class="eyebrow">Executive Login</span>
@@ -944,15 +1136,19 @@ let current = "home";
 function show() {
   let hash = location.hash.slice(1);
   if (ALIASES[hash]) { location.replace("#" + ALIASES[hash]); return; }
-  current = (hash === "about" && $("view-about")) || PORTALS[hash] ? hash : "home";
+  // Plain pages are sections with id "view-<name>"; sign-in pages use the shared "view-company".
+  current = PORTALS[hash] ? hash : (hash && hash !== "company" && $("view-" + hash)) ? hash : "home";
   const isPortal = !!PORTALS[current];
-  $("view-home").hidden = current !== "home";
-  if ($("view-about")) $("view-about").hidden = current !== "about";
-  $("view-company").hidden = !isPortal;
+  const shown = isPortal ? "view-company" : "view-" + current;
+  document.querySelectorAll("main > .view").forEach(v => { v.hidden = v.id !== shown; });
   document.querySelectorAll("nav a").forEach(a => {
-    const on = a.dataset.view === current || (isPortal && a.dataset.view === "home");
+    const on = a.dataset.view === current || (isPortal && a.dataset.view === "executive");
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  if ($("menu-btn")) {
+    $("menu-btn").classList.toggle("on", current === "operating" || current === "real-estate");
+    closeMenu();
+  }
 
   if (isPortal) {
     const portal = PORTALS[current], c = COMPANIES[portal.company];
@@ -975,7 +1171,8 @@ function show() {
     }
   } else {
     $("portal-content").innerHTML = "";
-    document.title = current === "about" ? SITE_TITLE + " · About Us" : SITE_TITLE;
+    const PAGE_TITLES = { about: "About Us", operating: "Operating Businesses", "real-estate": "Real Estate", contact: "Contact Us", executive: "Executive Access" };
+    document.title = PAGE_TITLES[current] ? SITE_TITLE + " · " + PAGE_TITLES[current] : SITE_TITLE;
   }
   // While a portal is open, the header carries Sign Out and the portal's own logo bar is hidden.
   const portalOpen = isPortal && !!unlocked[current];
@@ -1028,7 +1225,53 @@ $("portal-content").addEventListener("click", e => {
 });
 $("sign-out").addEventListener("click", () => {
   delete unlocked[current];
-  location.hash = "";
+  location.hash = $("view-executive") ? "executive" : "";
+});
+// On the Cadency site, sign-in pages lead back to Executive Access rather than the home page.
+if ($("view-executive")) document.querySelector(".login-foot a").setAttribute("href", "#executive");
+
+// Portfolio dropdown: opens on hover (desktop), on click or tap, and from the keyboard.
+function closeMenu() {
+  if (!$("menu-btn")) return;
+  $("menu-btn").setAttribute("aria-expanded", "false"); $("menu-btn").parentElement.classList.remove("open");
+  if (document.activeElement && document.activeElement.closest(".submenu")) document.activeElement.blur(); // let it close after a choice
+  $("menu-btn").parentElement.classList.add("just-chose"); setTimeout(() => $("menu-btn") && $("menu-btn").parentElement.classList.remove("just-chose"), 400);
+}
+if ($("menu-btn")) {
+  $("menu-btn").addEventListener("click", e => {
+    const open = $("menu-btn").getAttribute("aria-expanded") !== "true";
+    $("menu-btn").setAttribute("aria-expanded", String(open)); $("menu-btn").parentElement.classList.toggle("open", open);
+    e.stopPropagation();
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".has-menu")) closeMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+}
+
+// Contact form: sends the inquiry by email through FormSubmit (formsubmit.co).
+const CONTACT_TO = "andy@cadencycapital.com";
+if ($("contact-form")) $("contact-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, status = $("contact-status"), btn = $("contact-submit");
+  if (f._honey.value) return; // filled in by a bot
+  if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim()) { status.textContent = "Please add your name, email and a message."; return; }
+  if (!f.email.checkValidity()) { status.textContent = "Please check your email address."; f.email.focus(); return; }
+  btn.disabled = true; btn.textContent = "Sending…"; status.textContent = "";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + CONTACT_TO, {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: "Cadency website inquiry: " + f.topic.value, _template: "table", _replyto: f.email.value.trim(),
+        Name: f.name.value.trim(), Email: f.email.value.trim(), Company: f.company.value.trim(), Phone: f.phone.value.trim(),
+        Regarding: f.topic.value, Message: f.message.value.trim()
+      })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "send failed");
+    f.reset(); status.classList.add("ok"); status.textContent = "Thank you. Your inquiry has been sent and we'll be in touch.";
+  } catch {
+    status.classList.remove("ok");
+    status.textContent = "Sorry, your message couldn't be sent. Please try again, or email " + CONTACT_TO + ".";
+  } finally { btn.disabled = false; btn.textContent = "Send Inquiry"; }
 });
 
 <!--@mp-->
