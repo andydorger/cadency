@@ -750,7 +750,7 @@ body.site-cadency:not(.portal-on) .masthead .brand { grid-auto-flow: column; ali
 .foot-brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: #f3eee2; }
 .foot-brand .crest { width: 2.4rem; background: #f3eee2; }
 .foot-brand .wordmark { font-family: var(--brandface); font-size: 1.15rem; letter-spacing: .32em; color: #f3eee2; }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding-top: 1.3rem; font-size: .85rem; color: #98a2b3; }
+.foot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 2rem; padding-top: 1.3rem; font-size: .85rem; color: #98a2b3; }
 @media (max-width: 959px) { .site-cadency .area + .area { border-left: 1px solid var(--rule); border-top: 2px solid var(--brass); padding-top: 1.8rem; } }
 @media (max-width: 720px) {
   .site-cadency .landing-head { padding-block: 4rem 3.75rem; }
@@ -769,6 +769,17 @@ body.site-cadency > main > .view { flex: 1 0 auto; }
 .about-art { margin: auto calc(50% - 50vw) -5rem; padding: 2.25rem 16px 0; background: #f7f4ee; border-top: 1px solid var(--rule); display: grid; justify-items: center; }
 .about-art img { display: block; width: min(15rem, 60%); height: auto; opacity: .85; }
 @media (max-width: 720px) { .site-cadency #view-about .heraldry { margin-bottom: 5rem; } .about-art { margin-bottom: -3.5rem; padding-top: 1.75rem; } .about-art img { width: 12rem; } }
+
+/* Footer pheasant and the inquiry thank-you */
+.foot-copy { display: inline-flex; align-items: center; gap: .7rem; }
+.foot-mark { height: 1.7rem; width: auto; opacity: .7; }
+.contact-thanks { max-width: 40rem; display: grid; justify-items: center; text-align: center; gap: .6rem; padding: 2.75rem 2rem 2.5rem;
+  border: 1px solid var(--rule); border-top: 2px solid var(--brass); background: var(--paper); }
+.contact-thanks img { width: min(13rem, 70%); height: auto; opacity: .85; margin-bottom: .6rem; }
+.contact-thanks h2 { font-size: 1.8rem; outline: none; }
+.contact-thanks p { color: var(--ink-soft); margin: 0; }
+.contact-thanks .again { margin-top: .9rem; font: 600 .98rem var(--sans); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--brass); padding: .2rem 0; cursor: pointer; }
+.contact-thanks .again:hover { color: var(--brass); }
 
 /* About */
 .heraldry { max-width: var(--measure); margin: 0 auto; padding: 1.75rem 2rem; background: var(--paper-2); border-top: 1px solid var(--brass); }
@@ -1132,6 +1143,12 @@ body.portal-on .portal-dup { display: none !important; }
       <p class="form-error" id="contact-status" role="status" aria-live="polite"></p>
       <button class="button" type="submit" id="contact-submit">Send Inquiry</button>
     </form>
+    <div class="contact-thanks" id="contact-thanks" hidden>
+      <img src="art/dog-pheasant.png" alt="" width="482" height="323">
+      <h2 id="thanks-title" tabindex="-1">Thank you</h2>
+      <p>Your inquiry has been sent, and we'll be in touch.</p>
+      <button type="button" class="again" id="contact-again">Send another inquiry</button>
+    </div>
   </section>
 
   <!-- EXECUTIVE ACCESS -->
@@ -1255,7 +1272,7 @@ body.portal-on .portal-dup { display: none !important; }
       <a class="foot-brand" href="#" aria-label="Cadency, home"><span class="crest" aria-hidden="true"></span><span class="wordmark">CADENCY</span></a>
       <span class="foot-links"><a href="#about">About Us</a><a href="#operating">Operating Businesses</a><a href="#real-estate">Real Estate</a><a href="#contact">Contact Us</a><a href="#executive">Executive Access</a></span>
     </div>
-    <div class="foot-bottom"><span>&copy; <span class="yr">2026</span> Cadency. All rights reserved.</span><span>A private holding company.</span></div>
+    <div class="foot-bottom"><span class="foot-copy"><img class="foot-mark" src="art/pheasant-ivory.png" alt="" width="127" height="116" loading="lazy"><span>&copy; <span class="yr">2026</span> Cadency. All rights reserved.</span></span><span>A private holding company.</span></div>
 <!--@end--><!--@mp-->
     <span>MP RE Holdings</span>
     <span>Cincinnati, Ohio</span>
@@ -1444,11 +1461,16 @@ if ($("contact-form")) $("contact-form").addEventListener("submit", async e => {
     });
     const out = await res.json().catch(() => ({}));
     if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "send failed");
-    f.reset(); status.classList.add("ok"); status.textContent = "Thank you. Your inquiry has been sent and we'll be in touch.";
+    f.reset(); status.textContent = "";
+    f.hidden = true; $("contact-thanks").hidden = false; $("thanks-title").focus();
   } catch {
     status.classList.remove("ok");
     status.textContent = "Sorry, your message couldn't be sent. Please try again, or email " + CONTACT_TO + ".";
   } finally { btn.disabled = false; btn.textContent = "Send Inquiry"; }
+});
+
+if ($("contact-again")) $("contact-again").addEventListener("click", () => {
+  $("contact-thanks").hidden = true; $("contact-form").hidden = false; $("c-name") ? $("c-name").focus() : null;
 });
 
 <!--@mp-->
