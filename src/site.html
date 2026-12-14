@@ -576,6 +576,12 @@ body.site-cadency > header, body.site-cadency > footer { flex-shrink: 0; }
 .area .eyebrow { margin: 0; }
 .area-name { font-family: var(--display); font-size: 1.9rem; line-height: 1.1; color: var(--ink); }
 .area-text { color: var(--ink-soft); }
+@media (min-width: 960px) { .areas { max-width: 64rem; } .area { padding-inline: 1.5rem; } .area-text { white-space: nowrap; } }
+@media (max-width: 959px) {
+  .areas { grid-template-columns: 1fr; gap: 2rem; }
+  .area { padding: 0 .5rem; }
+  .area + .area { border-left: 0; border-top: 1px solid var(--brass); padding-top: 2rem; }
+}
 .area .go { margin-top: .5rem; transition: border-color .2s; font-family: var(--display); font-size: .82rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--brass); padding-bottom: .15rem; }
 
 .page-sub { color: var(--ink-soft); font-size: 1.15rem; max-width: 38rem; margin-top: .6rem; }
