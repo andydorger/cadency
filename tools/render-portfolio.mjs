@@ -338,7 +338,7 @@ export function renderTenant(data, p, u) {
   return `
 <div class="portal tenant">
   <div class="intro">
-    <p class="eyebrow">MP Holdings · Tenant Portal</p>
+    <p class="eyebrow">MP RE Holdings · Tenant Portal</p>
     <h1>Welcome, ${esc(firstNames(t.name || ""))}</h1>
     <p>${esc(address)}, ${esc(p.city)}</p>
   </div>

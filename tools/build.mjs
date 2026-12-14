@@ -60,8 +60,8 @@ if (Object.keys(tenants).length) {
 const SITES = [
   { id: "cadency", out: "index.html", title: "Cadency", description: "Cadency is a private holding company.",
     portals: ["cadency", "mp-owner"], vaults: ["cadency", "mp-holdings"] },
-  { id: "mp", out: process.env.MP_SITE_OUT || "dist/mpholdings/index.html", title: "MP Holdings",
-    description: "MP Holdings owns and manages residential properties in Cincinnati, Ohio.",
+  { id: "mp", out: process.env.MP_SITE_OUT || "dist/mpholdings/index.html", title: "MP RE Holdings",
+    description: "MP RE Holdings owns and manages residential properties in Cincinnati, Ohio.",
     portals: ["mp-owner", "mp-tenant"], vaults: ["mp-holdings", "mp-tenants"] }
 ];
 const template = read("src/site.html").toString()
@@ -75,7 +75,7 @@ for (const site of SITES) {
     .replace(/<!--@(\w+)-->([\s\S]*?)<!--@end-->\n?/g, (_, id, body) => id === site.id ? body : "")
     .replaceAll("{{SITE_TITLE}}", site.title)
     .replaceAll("{{SITE_ID}}", site.id)
-    // Browser-tab and home-screen icons: the Cadency seal, or the MP Holdings mark on navy.
+    // Browser-tab and home-screen icons: the Cadency seal, or the MP RE Holdings mark on navy.
     .replaceAll("{{FAVICON_32}}", dataUri(`src/assets/favicon-${site.id === "mp" ? "mp" : "cadency"}-32.png`))
     .replaceAll("{{FAVICON_64}}", dataUri(`src/assets/favicon-${site.id === "mp" ? "mp" : "cadency"}-64.png`))
     .replaceAll("{{FAVICON_180}}", dataUri(`src/assets/favicon-${site.id === "mp" ? "mp" : "cadency"}-180.png`))
