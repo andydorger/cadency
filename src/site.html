@@ -761,6 +761,11 @@ body.site-cadency:not(.portal-on) .masthead .brand { grid-auto-flow: column; ali
 }
 @media (prefers-reduced-motion: reduce) { .site-cadency .area:hover, .site-cadency .holding:hover, .site-cadency .entrance:hover { transform: none; } }
 
+/* About: the dog-and-pheasant illustration from the original seal, set as a plate above the footer */
+.about-art { margin: 4.5rem calc(50% - 50vw) -5rem; padding: 3.5rem 16px 0; background: #f7f4ee; border-top: 1px solid var(--rule); display: grid; justify-items: center; }
+.about-art img { display: block; width: min(30rem, 100%); height: auto; }
+@media (max-width: 720px) { .about-art { margin-top: 3rem; margin-bottom: -3.5rem; padding-top: 2.5rem; } }
+
 /* About */
 .heraldry { max-width: var(--measure); margin: 0 auto; padding: 1.75rem 2rem; background: var(--paper-2); border-top: 1px solid var(--brass); }
 .heraldry p { color: var(--ink-soft); font-size: 1.05rem; }
@@ -1220,6 +1225,9 @@ body.portal-on .portal-dup { display: none !important; }
       <p class="eyebrow" id="name-title">On the name</p>
       <p>In heraldry, cadency is the system that marks each son of a family on the shared coat of arms. The eldest bears the <em>label</em>, the bar of three points in our seal. It marks what we intend to be: one house, carried forward with care.</p>
     </aside>
+    <figure class="about-art">
+      <img src="art/dog-pheasant.png" alt="Illustration of a Labrador retriever flushing a pheasant from the grass" width="482" height="323" loading="lazy" decoding="async">
+    </figure>
   </section>
 
 <!--@end-->
