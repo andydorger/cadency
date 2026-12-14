@@ -762,9 +762,13 @@ body.site-cadency:not(.portal-on) .masthead .brand { grid-auto-flow: column; ali
 @media (prefers-reduced-motion: reduce) { .site-cadency .area:hover, .site-cadency .holding:hover, .site-cadency .entrance:hover { transform: none; } }
 
 /* About: the dog-and-pheasant illustration from the original seal, set as a plate above the footer */
-.about-art { margin: 4rem calc(50% - 50vw) -5rem; padding: 2.25rem 16px 0; background: #f7f4ee; border-top: 1px solid var(--rule); display: grid; justify-items: center; }
+body.site-cadency > main { display: flex; flex-direction: column; }
+body.site-cadency > main > .view { flex: 1 0 auto; }
+.site-cadency #view-about { display: flex; flex-direction: column; }
+.site-cadency #view-about .heraldry { margin-bottom: 8rem; }
+.about-art { margin: auto calc(50% - 50vw) -5rem; padding: 2.25rem 16px 0; background: #f7f4ee; border-top: 1px solid var(--rule); display: grid; justify-items: center; }
 .about-art img { display: block; width: min(15rem, 60%); height: auto; opacity: .85; }
-@media (max-width: 720px) { .about-art { margin-top: 3rem; margin-bottom: -3.5rem; padding-top: 1.75rem; } .about-art img { width: 12rem; } }
+@media (max-width: 720px) { .site-cadency #view-about .heraldry { margin-bottom: 5rem; } .about-art { margin-bottom: -3.5rem; padding-top: 1.75rem; } .about-art img { width: 12rem; } }
 
 /* About */
 .heraldry { max-width: var(--measure); margin: 0 auto; padding: 1.75rem 2rem; background: var(--paper-2); border-top: 1px solid var(--brass); }
