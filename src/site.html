@@ -142,7 +142,6 @@ p { margin: 0; }
 .prose { max-width: var(--measure); margin-inline: auto; display: grid; gap: 1.25rem; color: var(--ink-soft); }
 .prose .lede { font-size: 1.35rem; line-height: 1.55; color: var(--ink); }
 .page-head { text-align: center; display: grid; justify-items: center; gap: .25rem; margin-bottom: 3rem; }
-#view-operating .page-head, #view-real-estate .page-head, #view-contact .page-head, #view-executive .page-head { padding-top: 3.5rem; }
 .ornament { display: flex; align-items: center; justify-content: center; gap: .9rem; color: var(--brass); margin-block: 2.75rem; }
 .ornament::before, .ornament::after { content: ""; height: 1px; width: 4.5rem; background: var(--rule); }
 .ornament span { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid currentColor; }
@@ -503,7 +502,7 @@ form .button { width: 100%; }
 /* Cadency site: white page, one navy band, gold-framed ivory panels, navy portfolio summary */
 .site-cadency .masthead { background: var(--paper); border-bottom: 2px solid var(--brass); }
 .site-cadency main { padding-block-start: 0; }
-.site-cadency #view-company, .site-cadency #view-about { padding-top: 3.5rem; }
+.site-cadency #view-company { padding-top: 3.5rem; }
 .site-cadency .landing-head {
   margin-inline: calc(50% - 50vw); margin-bottom: 3.5rem; padding: 3rem max(16px, env(safe-area-inset-left, 0px)) 3.25rem;
   background-color: #14294a; background-image: repeating-linear-gradient(90deg, rgba(243, 238, 226, .02) 0 1px, transparent 1px 22px);
@@ -531,7 +530,18 @@ form .button { width: 100%; }
 .site-cadency .co-tags span { color: var(--ink-soft); border-color: var(--rule); }
 .site-cadency form { background: var(--paper-2); border: 1px solid var(--brass); border-top-width: 3px; }
 .site-cadency .heraldry { background: var(--paper-2); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
-.site-cadency footer { border-top: 2px solid var(--brass); }
+.site-cadency footer { border-top: 2px solid var(--brass); background: #14294a; }
+.site-cadency footer .wrap { color: #c9cfd9; }
+/* Navy title band on every public page, matching the home page */
+.site-cadency .page-head { margin-inline: calc(50% - 50vw); margin-bottom: 3.5rem; padding: 3rem max(16px, env(safe-area-inset-left, 0px)) 3.25rem;
+  background-color: #14294a; background-image: repeating-linear-gradient(90deg, rgba(243, 238, 226, .02) 0 1px, transparent 1px 22px); border-bottom: 2px solid var(--brass); }
+.site-cadency .page-head .eyebrow { color: #dcbb7e; }
+.site-cadency .page-head h1 { color: #f3eee2; }
+.site-cadency .page-head .page-sub { color: #d5d9e1; }
+.site-cadency .button { background: #14294a; color: #f3eee2; border-color: #14294a; }
+.site-cadency .button:hover { background: #0c1c35; border-color: #0c1c35; color: #fff; }
+.site-cadency .holding { border-top: 3px solid #14294a; }
+.site-cadency .submenu a:hover, .site-cadency .submenu a[aria-current="page"] { background: #14294a; color: #f3eee2; }
 
 /* ---------- Cadency public site: navigation dropdown and pages ---------- */
 .has-menu { position: relative; }
@@ -554,17 +564,21 @@ form .button { width: 100%; }
 .home-intro { max-width: var(--measure); margin: 0 auto 3rem; text-align: center; }
 .home-intro .lede { font-size: 1.3rem; line-height: 1.6; color: var(--ink-soft); }
 .areas { max-width: 52rem; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
-.area { display: grid; gap: .7rem; justify-items: start; padding: 2rem 1.9rem; background: var(--paper-2); border: 1px solid var(--brass); color: inherit; text-decoration: none; transition: background .25s, transform .25s; }
-.area:hover { background: #f5eedf; transform: translateY(-3px); }
+.areas { gap: 0; }
+.area { display: grid; gap: .7rem; align-content: start; justify-items: center; text-align: center; padding: .5rem 2.5rem; color: inherit; text-decoration: none; }
+.area + .area { border-left: 1px solid var(--brass); }
+.area:hover .area-name { color: #14294a; }
+.area:hover .go { border-bottom-color: #14294a; }
 .area .eyebrow { margin: 0; }
 .area-name { font-family: var(--display); font-size: 1.9rem; line-height: 1.1; color: var(--ink); }
 .area-text { color: var(--ink-soft); }
-.area .go { margin-top: .5rem; font-family: var(--display); font-size: .82rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--brass); padding-bottom: .15rem; }
+.area .go { margin-top: .5rem; transition: border-color .2s; font-family: var(--display); font-size: .82rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--brass); padding-bottom: .15rem; }
 
 .page-sub { color: var(--ink-soft); font-size: 1.15rem; max-width: 38rem; margin-top: .6rem; }
 .holdings { max-width: 60rem; margin: 0 auto; display: grid; gap: 2rem; }
 .holding { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); background: var(--paper-2); border: 1px solid var(--brass); }
 .holding-logo { display: grid; place-items: center; padding: 2rem; background: var(--paper); border-right: 1px solid var(--rule); min-height: 12rem; }
+.holding-logo img { display: block; width: 100%; max-width: 13rem; height: auto; }
 .wordmark-co { font-family: var(--display); font-weight: 600; font-size: 2.2rem; letter-spacing: .04em; color: var(--ink); }
 .holding-photo { display: block; width: 100%; height: 100%; min-height: 14rem; object-fit: cover; border-right: 1px solid var(--rule); }
 .holding-body { display: grid; gap: .8rem; align-content: start; padding: 1.75rem 1.9rem; }
@@ -588,7 +602,9 @@ form .button { width: 100%; }
   .masthead nav ul { gap: .25rem 1.2rem; }
   .menu-btn { font-size: .8rem; letter-spacing: .18em; }
   .submenu { left: 0; transform: none; min-width: 13rem; }
-  .areas { grid-template-columns: 1fr; gap: 1.25rem; }
+  .areas { grid-template-columns: 1fr; gap: 2rem; }
+  .area { padding: 0 .5rem; }
+  .area + .area { border-left: 0; border-top: 1px solid var(--brass); padding-top: 2rem; }
   .holding { grid-template-columns: 1fr; }
   .holding-logo, .holding-photo { border-right: 0; border-bottom: 1px solid var(--rule); }
   .holding-logo { min-height: 8rem; }
@@ -880,14 +896,14 @@ body.portal-on .portal-dup { display: none !important; }
     </div>
     <div class="holdings">
       <article class="holding">
-        <div class="holding-logo"><span class="wordmark-co">BestNest</span></div>
+        <div class="holding-logo"><img src="logos/bestnest.png" alt="BestNest.com" width="640" height="347"></div>
         <div class="holding-body">
           <h2>BestNest</h2>
-          <p class="holding-desc">[One or two sentences on what BestNest does]</p>
+          <p class="holding-desc">An online retailer of bird feeders, birdhouses and backyard products, based in Cincinnati.</p>
           <dl class="holding-facts">
-            <div><dt>Sector</dt><dd>[Sector]</dd></div>
-            <div><dt>Investment</dt><dd>[Month and year]</dd></div>
-            <div><dt>Headquarters</dt><dd>[City, State]</dd></div>
+            <div><dt>Sector</dt><dd>E-Commerce and Retail</dd></div>
+            <div><dt>Investment</dt><dd>2026</dd></div>
+            <div><dt>Headquarters</dt><dd>Cincinnati, OH</dd></div>
           </dl>
           <a class="link" href="https://www.bestnest.com" target="_blank" rel="noopener">bestnest.com</a>
         </div>
@@ -949,6 +965,7 @@ body.portal-on .portal-dup { display: none !important; }
       <div class="field">
         <label for="c-topic">Regarding</label>
         <select id="c-topic" name="topic">
+          <option>Intro</option>
           <option>Selling a business</option>
           <option>Partnership or co-investment</option>
           <option>Real estate</option>
