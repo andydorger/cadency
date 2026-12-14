@@ -604,6 +604,11 @@ body.site-cadency > header, body.site-cadency > footer { flex-shrink: 0; }
 .holding-facts dd { margin: .2rem 0 0; color: var(--ink); }
 .holding .link { justify-self: start; }
 
+.contact-direct { max-width: 40rem; margin: 0 auto; display: grid; justify-items: center; text-align: center; gap: .7rem; padding: 2.5rem 2rem; border: 1px solid var(--rule); }
+.contact-direct .contact-label { margin: 0; font-family: var(--display); font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--brass); }
+.contact-direct .contact-email { font-size: 1.6rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--brass); padding-bottom: .15rem; }
+.contact-direct .contact-email:hover { color: var(--brass); }
+.contact-direct .contact-note { margin: .4rem 0 0; color: var(--ink-soft); max-width: 30rem; }
 .contact-form { max-width: 40rem; margin: 0 auto; }
 .contact-form .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
 .contact-form select, .contact-form textarea { font: inherit; font-size: 1.1rem; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: .45rem 0; width: 100%; }
@@ -687,6 +692,7 @@ body.site-cadency:not(.portal-on) .masthead .brand { grid-auto-flow: column; ali
 .site-cadency .button, .site-cadency .entrance .go { font-family: var(--sans); font-size: .98rem; font-weight: 600; letter-spacing: .02em; text-transform: none; }
 .site-cadency form { background: var(--paper); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
 .site-cadency .contact-form { margin: 0; }
+.site-cadency .contact-direct { margin: 0; justify-items: start; text-align: left; background: var(--paper); border-top: 2px solid var(--brass); }
 .site-cadency input, .site-cadency select, .site-cadency textarea { font-family: var(--sans); }
 /* Executive Access cards */
 .site-cadency .entrances { max-width: 56rem; margin: 0; }
@@ -1117,35 +1123,10 @@ body.portal-on .portal-dup { display: none !important; }
       <h1 id="contact-title">Get in touch</h1>
       <p class="page-sub">For business owners, prospective partners, and all other inquiries. We reply personally.</p>
     </div>
-    <form class="contact-form" id="contact-form" novalidate>
-      <div class="row">
-        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="c-company">Company <span class="opt">(optional)</span></label><input id="c-company" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="c-phone">Phone <span class="opt">(optional)</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
-      </div>
-      <div class="field">
-        <label for="c-topic">Regarding</label>
-        <select id="c-topic" name="topic">
-          <option>Intro</option>
-          <option>Selling a business</option>
-          <option>Partnership or co-investment</option>
-          <option>Real estate</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="6" required></textarea></div>
-      <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="_honey" tabindex="-1" autocomplete="off"></div>
-      <p class="form-error" id="contact-status" role="status" aria-live="polite"></p>
-      <button class="button" type="submit" id="contact-submit">Send Inquiry</button>
-    </form>
-    <div class="contact-thanks" id="contact-thanks" hidden>
-      <img src="art/dog-pheasant.png" alt="" width="482" height="323">
-      <h2 id="thanks-title" tabindex="-1">Thank you</h2>
-      <p>Your inquiry has been sent, and we'll be in touch.</p>
-      <button type="button" class="again" id="contact-again">Send another inquiry</button>
+    <div class="contact-direct">
+      <p class="contact-label">Email</p>
+      <a class="contact-email" href="mailto:andy@cadencycapital.com?subject=Cadency%20inquiry">andy@cadencycapital.com</a>
+      <p class="contact-note">Business owners considering a sale are welcome to include a few lines about the company.</p>
     </div>
   </section>
 
@@ -1439,37 +1420,6 @@ if ($("menu-btn")) {
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 }
 
-// Contact form: sends the inquiry by email through FormSubmit (formsubmit.co).
-const CONTACT_TO = "andy@cadencycapital.com";
-if ($("contact-form")) $("contact-form").addEventListener("submit", async e => {
-  e.preventDefault();
-  const f = e.target, status = $("contact-status"), btn = $("contact-submit");
-  if (f._honey.value) return; // filled in by a bot
-  if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim()) { status.textContent = "Please add your name, email and a message."; return; }
-  if (!f.email.checkValidity()) { status.textContent = "Please check your email address."; f.email.focus(); return; }
-  btn.disabled = true; btn.textContent = "Sending…"; status.textContent = "";
-  try {
-    const res = await fetch("https://formsubmit.co/ajax/" + CONTACT_TO, {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: "Cadency website inquiry: " + f.topic.value, _template: "table", _replyto: f.email.value.trim(),
-        Name: f.name.value.trim(), Email: f.email.value.trim(), Company: f.company.value.trim(), Phone: f.phone.value.trim(),
-        Regarding: f.topic.value, Message: f.message.value.trim()
-      })
-    });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "send failed");
-    f.reset(); status.textContent = "";
-    f.hidden = true; $("contact-thanks").hidden = false; $("thanks-title").focus();
-  } catch {
-    status.classList.remove("ok");
-    status.textContent = "Sorry, your message couldn't be sent. Please try again, or email " + CONTACT_TO + ".";
-  } finally { btn.disabled = false; btn.textContent = "Send Inquiry"; }
-});
-
-if ($("contact-again")) $("contact-again").addEventListener("click", () => {
-  $("contact-thanks").hidden = true; $("contact-form").hidden = false; $("c-name") ? $("c-name").focus() : null;
-});
 
 <!--@mp-->
 // Photo viewer for the owner portal. Each property block's photo opens it: a property with a
