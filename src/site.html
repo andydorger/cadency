@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
-<style>
+<!--@cadency--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+<!--@end--><style>
 /* Layout: a quiet clubhouse page. Centered crest masthead, two framed entrances on the landing page, hairline brass rules, wide-tracked capitals. */
 :root {
   --paper: #f8f7f3;
@@ -624,6 +625,90 @@ body.site-cadency > header, body.site-cadency > footer { flex-shrink: 0; }
   .holding-body { padding: 1.4rem 1.25rem; }
 }
 
+/* ---------- Cadency public site: plainer, firm-style presentation ---------- */
+body.site-cadency { --serif: "Source Serif 4", Georgia, "Times New Roman", serif; --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; }
+.site-cadency h1, .site-cadency h2, .site-cadency h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; }
+.site-cadency .view { animation: none; }
+/* Serif headings and figures; the Cormorant capitals stay only in the logo wordmarks */
+body.site-cadency { --brandface: "Cormorant Garamond", "Cormorant", Garamond, serif; --display: var(--serif); }
+.site-cadency .wordmark, .site-cadency .entrance .name, .site-cadency .mh-co, .site-cadency .portal-bar .name { font-family: var(--brandface); }
+/* Small labels: plain sans capitals with light spacing instead of wide-tracked serif capitals */
+.site-cadency .eyebrow, .site-cadency .field label, .site-cadency .portal th, .site-cadency .p-flow > span:first-child, .site-cadency .panel h4,
+.site-cadency .pb-count, .site-cadency .pb-metrics dt, .site-cadency .eb h4, .site-cadency .mh-meta, .site-cadency .co-tags span,
+.site-cadency .mh-out, .site-cadency #owner-gallery .og-eyebrow, .site-cadency .pnav button, .site-cadency .ptotal .pt-label,
+.site-cadency .pay-card .check .or, .site-cadency .viz-tbtn, .site-cadency .pie .pie-sub {
+  font-family: var(--sans); letter-spacing: .05em; }
+.site-cadency .mh-out { text-transform: none; font-size: .95rem; letter-spacing: 0; }
+/* Header: logo left, menu right */
+body.site-cadency:not(.portal-on) .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.1rem; max-width: 72rem; }
+body.site-cadency:not(.portal-on) .masthead .brand { grid-auto-flow: column; align-items: center; gap: .8rem; }
+.site-cadency .brand .crest { width: 2.6rem; }
+.site-cadency .masthead .wordmark { font-size: 1.3rem; letter-spacing: .32em; margin-right: 0; }
+.site-cadency nav ul { gap: .25rem 2rem; justify-content: flex-end; align-items: center; }
+.site-cadency nav li { display: flex; align-items: center; }
+.site-cadency nav a, .site-cadency .menu-btn { line-height: 1.5; display: inline-flex; align-items: center; }
+.site-cadency nav a, .site-cadency .menu-btn { font-family: var(--sans); font-size: .98rem; font-weight: 500; letter-spacing: .01em; text-transform: none; color: var(--ink); padding-block: .3rem; }
+.site-cadency nav a:hover, .site-cadency .menu-btn:hover { color: var(--brass); border-bottom-color: transparent; }
+.site-cadency .submenu { left: 0; transform: none; }
+.site-cadency .submenu a { padding: .55rem 1rem; }
+/* Title bands: flat navy, left-aligned with the page */
+.site-cadency .landing-head, .site-cadency .page-head { background-image: none; text-align: left; justify-items: start;
+  padding-inline: max(16px, calc(50vw - 36rem + 16px)); }
+.site-cadency .page-head { padding-block: 3.25rem 3rem; }
+.site-cadency .landing-head { padding-block: 5.5rem 5rem; }
+.site-cadency .landing-head .eyebrow, .site-cadency .page-head .eyebrow { display: none; }
+.site-cadency .hero-title { font-family: var(--serif); font-style: normal; font-weight: 400; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.15; max-width: 62rem; letter-spacing: -.015em; }
+.site-cadency .page-head h1 { font-size: clamp(2.1rem, 4.5vw, 3rem); }
+.site-cadency .page-sub { font-size: 1.1rem; max-width: 40rem; }
+.site-cadency main.wrap { max-width: 72rem; }
+/* Home */
+.site-cadency .home-intro { text-align: left; max-width: 46rem; margin: 0 0 3.5rem; }
+.site-cadency .home-intro .lede { font-family: var(--serif); font-size: 1.35rem; line-height: 1.55; color: var(--ink); }
+.site-cadency .areas { max-width: none; margin: 0; gap: 2.5rem; }
+.site-cadency .area { justify-items: start; text-align: left; padding: 1.4rem 0 0; border-top: 2px solid var(--brass); }
+.site-cadency .area + .area { border-left: 0; }
+.site-cadency .area-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
+.site-cadency .area .go, .site-cadency .holding .link { font-family: var(--sans); font-size: .98rem; font-weight: 600; letter-spacing: 0; text-transform: none; border-bottom: 0; color: var(--ink); }
+.site-cadency .area .go::after, .site-cadency .holding .link::after { content: " \2192"; }
+.site-cadency .area:hover .go { color: var(--brass); }
+/* Portfolio cards */
+.site-cadency .holdings { max-width: none; }
+.site-cadency .holding { background: var(--paper); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
+.site-cadency .holding-logo, .site-cadency .holding-photo { border-right-color: var(--rule); }
+.site-cadency .holding-body h2 { font-size: 1.6rem; }
+.site-cadency .holding-facts dt, .site-cadency label, .site-cadency .entrance .eyebrow { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.site-cadency .holding-facts dd { font-size: 1.02rem; }
+/* Forms and buttons */
+.site-cadency .button, .site-cadency .entrance .go { font-family: var(--sans); font-size: .98rem; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+.site-cadency form { background: var(--paper); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
+.site-cadency .contact-form { margin: 0; }
+.site-cadency input, .site-cadency select, .site-cadency textarea { font-family: var(--sans); }
+/* Executive Access cards */
+.site-cadency .entrances { max-width: 56rem; margin: 0; }
+.site-cadency .entrance { outline: 0; background: var(--paper); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
+.site-cadency .entrance:hover { background: var(--paper-2); border-color: var(--rule); border-top-color: var(--brass); }
+.site-cadency .entrance .tagline { font-style: normal; font-family: var(--sans); color: var(--muted); }
+/* About */
+.site-cadency #view-about .prose { margin-inline: 0; max-width: 46rem; }
+.site-cadency #view-about .prose .lede { font-family: var(--serif); }
+.site-cadency .ornament { display: none; }
+.site-cadency .heraldry { margin: 3rem 0 0; max-width: 46rem; background: none; border: 0; border-top: 1px solid var(--rule); padding: 1.75rem 0 0; }
+.site-cadency .heraldry .eyebrow { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); }
+/* Footer */
+.site-cadency footer .wrap { max-width: 72rem; font-family: var(--sans); font-size: .92rem; letter-spacing: 0; text-transform: none; align-items: center; }
+.site-cadency .foot-links { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+.site-cadency .foot-links a { color: #c9cfd9; text-decoration: none; }
+.site-cadency .foot-links a:hover { color: #fff; }
+@media (max-width: 720px) {
+  body.site-cadency:not(.portal-on) .masthead .wrap { padding-block: 1rem .75rem; }
+  .site-cadency nav ul { justify-content: flex-start; gap: .1rem 1.3rem; }
+  .site-cadency nav a, .site-cadency .menu-btn { font-size: .95rem; letter-spacing: 0; }
+  .site-cadency .landing-head { padding-block: 3.5rem 3.25rem; }
+  .site-cadency .area { padding-top: 1.2rem; }
+  .site-cadency .area + .area { border-top: 2px solid var(--brass); padding-top: 1.2rem; }
+}
+
 /* About */
 .heraldry { max-width: var(--measure); margin: 0 auto; padding: 1.75rem 2rem; background: var(--paper-2); border-top: 1px solid var(--brass); }
 .heraldry p { color: var(--ink-soft); font-size: 1.05rem; }
@@ -1101,13 +1186,13 @@ body.portal-on .portal-dup { display: none !important; }
 <footer>
   <div class="wrap">
 <!--@cadency-->
-    <span>Cadency</span>
-    <span>Private Holding Company</span>
+    <span>&copy; <span class="yr">2026</span> Cadency</span>
+    <span class="foot-links"><a href="#about">About Us</a><a href="#operating">Portfolio</a><a href="#contact">Contact Us</a><a href="#executive">Executive Access</a></span>
 <!--@end--><!--@mp-->
     <span>MP RE Holdings</span>
     <span>Cincinnati, Ohio</span>
-<!--@end-->
     <span>&copy; <span id="year">2026</span></span>
+<!--@end-->
   </div>
 </footer>
 
@@ -1115,7 +1200,7 @@ body.portal-on .portal-dup { display: none !important; }
 <script type="application/json" id="vault">{{VAULT}}</script>
 
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
+document.querySelectorAll("#year, .yr").forEach(el => { el.textContent = new Date().getFullYear(); });
 
 const COMPANIES = {
   "cadency":     { name: "CADENCY",     title: "Cadency",     focus: "Operating businesses", logo: '<span class="crest" aria-hidden="true"></span>' },
