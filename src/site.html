@@ -17,6 +17,7 @@
 <!--@end--><style>
 /* Layout: a quiet clubhouse page. Centered crest masthead, two framed entrances on the landing page, hairline brass rules, wide-tracked capitals. */
 :root {
+  --crest-img: url("{{CADENCY_CREST}}");
   --paper: #f8f7f3;
   --paper-2: #efede6;
   --ink: #0f213a;
@@ -75,8 +76,8 @@ body {
   aspect-ratio: 584 / 600;
   max-width: 100%;
   background: var(--crest);
-  -webkit-mask: url("{{CADENCY_CREST}}") center / contain no-repeat;
-          mask: url("{{CADENCY_CREST}}") center / contain no-repeat;
+  -webkit-mask: var(--crest-img) center / contain no-repeat;
+          mask: var(--crest-img) center / contain no-repeat;
 }
 .mp-mark { display: block; position: relative; aspect-ratio: 360 / 207; max-width: 100%; }
 .mp-mark::before, .mp-mark::after { content: ""; position: absolute; inset: 0; }
@@ -546,7 +547,10 @@ body.site-cadency > header, body.site-cadency > footer { flex-shrink: 0; }
 .site-cadency .button { background: #14294a; color: #f3eee2; border-color: #14294a; }
 .site-cadency .button:hover { background: #0c1c35; border-color: #0c1c35; color: #fff; }
 .site-cadency .holding { border-top: 3px solid #14294a; }
-.site-cadency .submenu a:hover, .site-cadency .submenu a[aria-current="page"] { background: #14294a; color: #f3eee2; }
+.site-cadency .submenu { padding: .45rem 0; border: 1px solid var(--rule); border-top: 2px solid var(--brass); box-shadow: 0 18px 36px -20px rgba(14, 31, 58, .35); }
+.site-cadency .submenu a, .site-cadency .submenu a:hover, .site-cadency .submenu a[aria-current="page"] { background: none; box-shadow: none; }
+.site-cadency .submenu a:hover { color: var(--brass); }
+.site-cadency .submenu a[aria-current="page"] { color: var(--brass); }
 
 /* ---------- Cadency public site: navigation dropdown and pages ---------- */
 .has-menu { position: relative; }
@@ -708,6 +712,54 @@ body.site-cadency:not(.portal-on) .masthead .brand { grid-auto-flow: column; ali
   .site-cadency .area { padding-top: 1.2rem; }
   .site-cadency .area + .area { border-top: 2px solid var(--brass); padding-top: 1.2rem; }
 }
+
+/* ---------- Polish ---------- */
+/* Title bands: deeper navy with the seal set large and faint at the right, a short gold rule under the title */
+.site-cadency .landing-head, .site-cadency .page-head { position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(115deg, #172d52 0%, #12264a 45%, #0d1d38 100%); }
+.site-cadency .landing-head::after, .site-cadency .page-head::after { content: ""; position: absolute; z-index: -1; aspect-ratio: 584 / 600;
+  right: max(-4rem, calc(50vw - 40rem)); top: 50%; transform: translateY(-50%); height: 150%;
+  background: rgba(243, 238, 226, .035); -webkit-mask: var(--crest-img) center / contain no-repeat; mask: var(--crest-img) center / contain no-repeat; }
+.site-cadency .page-head h1::after, .site-cadency .hero-title::after { content: ""; display: block; width: 3rem; height: 2px; background: #c9a868; margin-top: 1.1rem; }
+.site-cadency .hero-title::after { width: 4rem; margin-top: 1.6rem; }
+.site-cadency .landing-head { padding-block: 6.5rem 6rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 1.4rem; }
+.hero-btn { font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: .02em; text-decoration: none; color: #f3eee2;
+  border: 1px solid rgba(243, 238, 226, .55); padding: .8rem 1.5rem; transition: background .2s, border-color .2s, color .2s; }
+.hero-btn:hover { border-color: #f3eee2; background: rgba(243, 238, 226, .08); }
+.hero-btn.primary { background: #c9a868; border-color: #c9a868; color: #0f213a; }
+.hero-btn.primary:hover { background: #d8bb80; border-color: #d8bb80; }
+/* Home: portfolio cards with an image */
+.site-cadency .areas { gap: 2rem; }
+.site-cadency .area { padding: 0 0 1.6rem; border: 1px solid var(--rule); border-top: 2px solid var(--brass); background: var(--paper); gap: .55rem;
+  transition: box-shadow .25s, transform .25s; }
+.site-cadency .area > :not(.area-media) { margin-inline: 1.6rem; }
+.site-cadency .area .area-name { margin-top: 1.1rem; }
+.area-media { display: block; width: 100%; height: 13rem; overflow: hidden; border-bottom: 1px solid var(--rule); background: #f7f4ee; }
+.area-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.area-media.area-logo { display: grid; place-items: center; }
+.area-media.area-logo img { width: auto; height: 7.5rem; max-width: 70%; object-fit: contain; }
+.site-cadency .area:hover, .site-cadency .holding:hover, .site-cadency .entrance:hover { box-shadow: 0 22px 40px -26px rgba(14, 31, 58, .45); transform: translateY(-2px); }
+.site-cadency .area + .area { border-left: 1px solid var(--rule); }
+.site-cadency .area:hover .area-media:not(.area-logo) img { transform: scale(1.03); }
+.site-cadency .holding, .site-cadency .entrance { transition: box-shadow .25s, transform .25s, background .25s; }
+.site-cadency .holding-body { padding: 2rem 2.1rem; }
+/* Footer: brand and links, then a fine rule and the copyright line */
+.site-cadency footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0; padding-block: 3rem 1.6rem; }
+.foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(243, 238, 226, .14); }
+.foot-brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: #f3eee2; }
+.foot-brand .crest { width: 2.4rem; background: #f3eee2; }
+.foot-brand .wordmark { font-family: var(--brandface); font-size: 1.15rem; letter-spacing: .32em; color: #f3eee2; }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding-top: 1.3rem; font-size: .85rem; color: #98a2b3; }
+@media (max-width: 959px) { .site-cadency .area + .area { border-left: 1px solid var(--rule); border-top: 2px solid var(--brass); padding-top: 0; } }
+@media (max-width: 720px) {
+  .site-cadency .landing-head { padding-block: 4rem 3.75rem; }
+  .site-cadency .landing-head::after, .site-cadency .page-head::after { height: 120%; right: -5rem; }
+  .area-media { height: 11rem; }
+  .site-cadency .area + .area { padding-top: 0; }
+  .foot-top { display: grid; justify-content: start; }
+}
+@media (prefers-reduced-motion: reduce) { .site-cadency .area:hover, .site-cadency .holding:hover, .site-cadency .entrance:hover { transform: none; } }
 
 /* About */
 .heraldry { max-width: var(--measure); margin: 0 auto; padding: 1.75rem 2rem; background: var(--paper-2); border-top: 1px solid var(--brass); }
@@ -962,17 +1014,20 @@ body.portal-on .portal-dup { display: none !important; }
     <div class="landing-head">
       <p class="eyebrow">Cadency</p>
       <h1 class="hero-title" id="home-title">A private holding company.<br>Value creation for enduring businesses.</h1>
+      <div class="hero-actions"><a class="hero-btn primary" href="#operating">Our Portfolio</a><a class="hero-btn" href="#contact">Contact Us</a></div>
     </div>
     <div class="home-intro">
       <p class="lede">Cadency acquires and operates established businesses with its own capital, and holds them for the long term. Through MP RE Holdings, our sister company, we also acquire and manage real estate investment properties.</p>
     </div>
     <div class="areas">
       <a class="area" href="#operating">
+        <span class="area-media area-logo"><img src="logos/bestnest.png" alt="" width="560" height="303" loading="lazy"></span>
         <span class="area-name">Operating Businesses</span>
         <span class="area-text">Established companies we own and help run.</span>
         <span class="go">View companies</span>
       </a>
       <a class="area" href="#real-estate">
+        <span class="area-media"><img src="photos/springer-01.jpg" alt="" loading="lazy" style="object-position:center 55%"></span>
         <span class="area-name">Real Estate</span>
         <span class="area-text">Properties owned and managed through MP RE Holdings.</span>
         <span class="go">View properties</span>
@@ -1186,8 +1241,11 @@ body.portal-on .portal-dup { display: none !important; }
 <footer>
   <div class="wrap">
 <!--@cadency-->
-    <span>&copy; <span class="yr">2026</span> Cadency</span>
-    <span class="foot-links"><a href="#about">About Us</a><a href="#operating">Portfolio</a><a href="#contact">Contact Us</a><a href="#executive">Executive Access</a></span>
+    <div class="foot-top">
+      <a class="foot-brand" href="#" aria-label="Cadency, home"><span class="crest" aria-hidden="true"></span><span class="wordmark">CADENCY</span></a>
+      <span class="foot-links"><a href="#about">About Us</a><a href="#operating">Operating Businesses</a><a href="#real-estate">Real Estate</a><a href="#contact">Contact Us</a><a href="#executive">Executive Access</a></span>
+    </div>
+    <div class="foot-bottom"><span>&copy; <span class="yr">2026</span> Cadency. All rights reserved.</span><span>A private holding company.</span></div>
 <!--@end--><!--@mp-->
     <span>MP RE Holdings</span>
     <span>Cincinnati, Ohio</span>
