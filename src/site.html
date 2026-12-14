@@ -531,6 +531,10 @@ form .button { width: 100%; }
 .site-cadency form { background: var(--paper-2); border: 1px solid var(--brass); border-top-width: 3px; }
 .site-cadency .heraldry { background: var(--paper-2); border: 1px solid var(--rule); border-top: 2px solid var(--brass); }
 .site-cadency footer { border-top: 2px solid var(--brass); background: #14294a; }
+/* Short pages: keep the navy footer at the bottom of the window */
+body.site-cadency { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body.site-cadency > main { flex: 1 0 auto; width: 100%; }
+body.site-cadency > header, body.site-cadency > footer { flex-shrink: 0; }
 .site-cadency footer .wrap { color: #c9cfd9; }
 /* Navy title band on every public page, matching the home page */
 .site-cadency .page-head { margin-inline: calc(50% - 50vw); margin-bottom: 3.5rem; padding: 3rem max(16px, env(safe-area-inset-left, 0px)) 3.25rem;
@@ -870,20 +874,6 @@ body.portal-on .portal-dup { display: none !important; }
     </div>
     <div class="home-intro">
       <p class="lede">Cadency acquires and operates established businesses with its own capital, and holds them for the long term. Through MP RE Holdings, our sister company, we also acquire and manage real estate investment properties.</p>
-    </div>
-    <div class="areas">
-      <a class="area" href="#operating">
-        <span class="eyebrow">Portfolio</span>
-        <span class="area-name">Operating Businesses</span>
-        <span class="area-text">Established companies we own and help run.</span>
-        <span class="go">View companies</span>
-      </a>
-      <a class="area" href="#real-estate">
-        <span class="eyebrow">Portfolio</span>
-        <span class="area-name">Real Estate</span>
-        <span class="area-text">Residential properties held through MP RE Holdings.</span>
-        <span class="go">View properties</span>
-      </a>
     </div>
   </section>
 
